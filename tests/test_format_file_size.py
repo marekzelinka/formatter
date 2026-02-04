@@ -1,21 +1,21 @@
+import pytest
+
 from formatter import format_file_size
 
 
 class TestFormatFileSize:
-    def test_format_file_size_returns_format_zero(self) -> None:
-        assert format_file_size(0) == "0 B"
-
-    def test_format_file_size_returns_format_one_byte(self) -> None:
-        assert format_file_size(1) == "1.00 B"
-
-    def test_format_file_size_returns_format_kb(self) -> None:
-        assert format_file_size(1024) == "1.00 KB"
-
-    def test_format_file_size_returns_format_mb(self) -> None:
-        assert format_file_size(1024**2) == "1.00 MB"
-
-    def test_format_file_size_returns_format_gb(self) -> None:
-        assert format_file_size(1024**3) == "1.00 GB"
-
-    def test_format_file_size_returns_format_tb(self) -> None:
-        assert format_file_size(1024**4) == "1.00 TB"
+    @pytest.mark.parametrize(
+        "size_bytes, expected_format",
+        [
+            (0, "0 B"),
+            (1, "1.00 B"),
+            (1024, "1.00 KB"),
+            (1024**2, "1.00 MB"),
+            (1024**3, "1.00 GB"),
+            (1024**4, "1.00 TB"),
+        ],
+    )
+    def test_format_file_size_returns_format_zero(
+        self, size_bytes: int, expected_format: str
+    ) -> None:
+        assert format_file_size(size_bytes) == expected_format
