@@ -1,21 +1,35 @@
+from dataclasses import dataclass, field
+
 import pytest
 
 from formatter import format_file_size
 
 
+@dataclass
+class FileSizeTestCase:
+    size_bytes: int
+    expected_format: str
+    id: str = field(init=False)
+
+    def __post_init__(self) -> None:
+        self.id = f"test_format_file_size_{self.size_bytes}_bytes"
+
+
+test_cases = [
+    FileSizeTestCase(0, "0 B"),
+    FileSizeTestCase(1, "1.00 B"),
+    FileSizeTestCase(1024, "1.00 KB"),
+    FileSizeTestCase(1024**2, "1.00 MB"),
+    FileSizeTestCase(1024**3, "1.00 GB"),
+    FileSizeTestCase(1024**4, "1.00 TB"),
+]
+
+
 class TestFormatFileSize:
     @pytest.mark.parametrize(
-        "size_bytes, expected_format",
-        [
-            (0, "0 B"),
-            (1, "1.00 B"),
-            (1024, "1.00 KB"),
-            (1024**2, "1.00 MB"),
-            (1024**3, "1.00 GB"),
-            (1024**4, "1.00 TB"),
-        ],
+        "test_case", test_cases, ids=lambda test_case: test_case.id
     )
     def test_format_file_size_returns_format_zero(
-        self, size_bytes: int, expected_format: str
+        self, test_case: FileSizeTestCase
     ) -> None:
-        assert format_file_size(size_bytes) == expected_format
+        assert format_file_size(test_case.size_bytes) == test_case.expected_format
