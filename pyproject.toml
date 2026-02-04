@@ -1,0 +1,26 @@
+[project]
+name = "formatter"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Marek Zelinka", email = "mzelinka17@gmail.com" }
+]
+requires-python = ">=3.14"
+dependencies = []
+
+[tool.pyrefly]
+project-includes = [
+    "**/*.py*",
+    "**/*.ipynb",
+]
+
+[build-system]
+requires = ["uv_build>=0.9.28,<0.10.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pyrefly>=0.51.0",
+    "ruff>=0.15.0",
+]

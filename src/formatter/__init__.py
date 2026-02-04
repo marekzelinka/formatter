@@ -1,0 +1,25 @@
+import math
+from typing import Final
+
+SIZE_NAME: Final[list[str]] = ["B", "KB", "MB", "GB", "TB"]
+
+
+def format_file_size(size_bytes: int) -> str:
+    """
+    Converts sizes into human-readable formats such as Kilobytes, Megabytes, or Gigabytes.
+
+    size_bytes
+        An integer representing the file size in bytes.
+
+    Raises a ValueError if size_bytes is negative.
+    """
+    if size_bytes < 0:
+        raise ValueError("Size cannot be negative")
+    elif size_bytes == 0:
+        return "0 B"
+
+    i = math.floor(math.log(size_bytes) / math.log(1024))
+    p = math.pow(1024, i)
+    s = size_bytes / p
+
+    return f"{s:.2f} {SIZE_NAME[i]}"
