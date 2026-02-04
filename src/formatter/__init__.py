@@ -6,7 +6,8 @@ SIZE_NAME: Final[list[str]] = ["B", "KB", "MB", "GB", "TB"]
 
 def format_file_size(size_bytes: int) -> str:
     """
-    Converts sizes into human-readable formats such as Kilobytes, Megabytes, or Gigabytes.
+    Converts sizes into human-readable formats such asKilobytes, Megabytes,
+    or Gigabytes.
 
     size_bytes
         An integer representing the file size in bytes.
