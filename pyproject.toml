@@ -1,7 +1,7 @@
 [project]
 name = "formatter"
 version = "0.1.0"
-description = "Add your description here"
+description = "Converts sizes into human-readable formats such as Kilobytes, Megabytes, or Gigabytes."
 readme = "README.md"
 authors = [
     { name = "Marek Zelinka", email = "mzelinka17@gmail.com" }
