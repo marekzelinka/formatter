@@ -27,7 +27,7 @@ def format_file_size(size_bytes: int) -> str:
             size_bytes=size_bytes, message="Size cannot be negative"
         )
     elif size_bytes == 0:
-        return "0 B"
+        return f"{size_bytes} {SIZE_NAME[0]}"
 
     i = math.floor(math.log(size_bytes) / math.log(1024))
     p = math.pow(1024, i)
