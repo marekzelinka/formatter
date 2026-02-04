@@ -1,5 +1,5 @@
 test:
-    uv run python -c "import formatter; print(formatter.format_file_size(3447099988))"
+    uv run pytest
 
 typecheck:
     uv run pyrefly check
